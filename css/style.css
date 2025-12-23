@@ -1,0 +1,90 @@
+/* reset css */
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+/*global*/
+/*variable*/
+:root {
+  /*colors*/
+  --White: hsl(0, 100%, 100%);
+  --Purple-normale: hsl(275, 100%, 97%);
+  --Purple-medium: hsl(292, 16%, 49%);
+  --Purple-bold: hsl(292, 42%, 14%);
+  /*fonts*/
+  --font-weight-normal: 400;
+  --font-weight-medium: 600;
+  --font-weight-bold: 900;
+}
+body {
+  font-family: "Work Sans", sans-serif;
+  min-height: 100vh;
+  background-image: url(../faq-accordion-main/assets/images/background-pattern-desktop.svg),
+    linear-gradient(var(--Purple-medium));
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faqs {
+  width: 100%;
+  max-width: 550px;
+  padding: 2rem;
+  background-color: var(--Purple-normale);
+  border-radius: 1rem;
+  .faqs__header {
+    display: flex;
+    gap: 1rem;
+    .faqs__header-icon {
+      width: 2em;
+    }
+    .faqs__header-title {
+      font-weight: var(--font-weight-medium);
+      font-size: 3rem;
+      color: var(--Purple-bold);
+    }
+  }
+  .content {
+    margin-top: 1.8rem;
+    .content__article {
+      color: var(--Purple-bold);
+      margin-top: 1.5rem;
+      .content__article-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        .content__article-header-title {
+          text-transform: capitalize;
+        }
+        .content__article-header-image {
+          width: 25px;
+          cursor: pointer;
+        }
+      }
+      .content__article-explain {
+        transition: 0.3s;
+        .content__article-title {
+          color: hsla(293, 16%, 49%, 0.603);
+          display: none;
+          margin-top: 1rem;
+          transition: 0.3s;
+        }
+        .content__article-title-show{
+            display: block;
+        }
+      }
+    }
+  }
+}
+@media (max-width:700px) {
+    body{
+        background-image: url(../faq-accordion-main/assets/images/background-pattern-mobile.svg),
+                linear-gradient(var(--Purple-medium));
+    }
+}
